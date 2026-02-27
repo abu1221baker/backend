@@ -176,3 +176,7 @@ CHANNEL_LAYERS = {
 # CORS Configuration
 CORS_ALLOW_ALL_ORIGINS = True  # Setup properly for production
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://backend-ksgo.onrender.com",
+]
+
