@@ -1,0 +1,25 @@
+# API Endpoints List
+
+## Authentication (Accounts)
+- POST   /api/accounts/register/        : Register a new user
+- POST   /api/accounts/login/           : Login and get JWT tokens
+- POST   /api/accounts/token/refresh/   : Refresh expired access token
+- POST   /api/accounts/logout/          : Logout and blacklist refresh token
+- GET    /api/accounts/profile/         : Get or update current user profile
+
+## Chat Management
+- GET    /api/chat/rooms/               : List all chat rooms for current user
+- POST   /api/chat/rooms/               : Create or retrieve a chat room (requires participant_ids)
+- GET    /api/chat/messages/            : Get messages for a room (query param: ?room_id=<id>)
+- POST   /api/chat/messages/mark_as_read/ : Mark messages in a room as read (body: room_id)
+
+## File Attachments
+- GET    /api/chat/attachments/         : List attachments (filtered by user accessibility)
+- POST   /api/chat/attachments/         : Upload a file (multipart/form-data: message_id, file)
+
+## Real-Time (WebSockets)
+- WS     ws://<host>/ws/chat/<room_id>/?token=<JWT_ACCESS_TOKEN>
+
+---
+Base URL: http://localhost:8000 (Development)
+Auth Header: Authorization: Bearer <token>
